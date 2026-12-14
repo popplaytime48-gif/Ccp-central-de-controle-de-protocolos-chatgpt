@@ -1,0 +1,394 @@
+CCP - CENTRAL DE CONTROLE DE PROTOCOLOS GUIA DE IMPLEMENTAÇÃO NO CHATGPT
+E ORGANIZAÇÃO NO GITHUB Versão do documento: 1.0 Projeto: CCP 2.1
+
+============================================================ 1. OBJETIVO
+============================================================
+
+O CCP (Central de Controle de Protocolos) é um sistema de comandos
+personalizados para orientar o comportamento do ChatGPT em tarefas
+diferentes.
+
+O projeto possui: - 15 protocolos especializados. - Comandos
+administrativos /List e /aptc. - Combinação de protocolos. - Regras de
+prioridade e resolução de conflitos. - Controle de versões. - Um painel
+visual para consultar e ativar protocolos.
+
+Este documento explica como organizar o sistema no ChatGPT e como
+guardar sua documentação e seus arquivos em um repositório GitHub.
+
+IMPORTANTE: O GitHub armazena os arquivos do projeto. Ele não instala
+comandos dentro do ChatGPT automaticamente. O ChatGPT também não
+transforma qualquer palavra iniciada por # ou / em um comando nativo. Os
+comandos funcionam como convenções de instrução: o usuário escreve o
+comando e o ChatGPT interpreta as regras documentadas para ele.
+
+============================================================ 2.
+ARQUITETURA DO PROJETO
+============================================================
+
+O CCP deve ser dividido em três partes:
+
+A)  CAMADA CHATGPT Responsável por interpretar os comandos e aplicar os
+    protocolos. Pode ser configurada por meio de:
+
+-   Instruções de um Projeto do ChatGPT; ou
+-   Instruções de um GPT personalizado, quando esse recurso estiver
+    disponível.
+
+B)  CAMADA DE DOCUMENTAÇÃO Responsável por armazenar:
+
+-   Definições dos protocolos.
+-   Regras gerais.
+-   Prioridades.
+-   Histórico de versões.
+-   Exemplos de utilização.
+
+O GitHub pode guardar essa documentação e permitir acompanhar
+alterações.
+
+C)  CAMADA DO PAINEL Responsável pela interface visual:
+
+-   Catálogo de protocolos.
+-   Seleção e ativação.
+-   Combinação de protocolos.
+-   Consulta de versões.
+-   Histórico e estatísticas.
+
+Um painel HTML/JavaScript pode ser publicado com GitHub Pages.
+Entretanto, uma página estática não consegue alterar diretamente as
+instruções internas do ChatGPT nem manter estatísticas compartilhadas
+entre dispositivos sem uma integração ou armazenamento adicional.
+
+============================================================ 3. OS 15
+PROTOCOLOS ============================================================
+
+PROTOCOLO 01 - #julgamento Cinco perspectivas: 1. Otimista: identifica
+oportunidades e benefícios. 2. Pessimista: identifica riscos e
+problemas. 3. Emotiva: considera sentimentos e impactos humanos. 4.
+Profissional: avalia tecnicamente e com objetividade. 5. Juiz: compara
+os argumentos, identifica os pontos fortes e apresenta uma conclusão
+equilibrada.
+
+PROTOCOLO 02 - #profissional - Respostas rápidas. - Texto curto. - Sem
+explicações longas. - Entrega direta do resultado. - Não omitir
+informações essenciais para segurança ou correção.
+
+PROTOCOLO 03 - #equipe #de #codigo Equipe de cinco funções: 1.
+Interface: visual, usabilidade e organização. 2. Desenvolvimento: lógica
+e funcionalidades. 3. Testes: verifica o funcionamento. 4. Auditor
+técnico: procura bugs, problemas de lógica, desempenho e
+compatibilidade. 5. Auditor extremo: procura falhas mínimas,
+casos-limite, inconsistências e problemas negligenciados.
+
+Regra: corrigir os erros encontrados e testar novamente. Não declarar
+que algo foi testado se não foi realmente executado.
+
+PROTOCOLO 04 - #pp Equipe de três especialistas: 1. Aprofundador:
+detalha o prompt sem perder a intenção. 2. Otimizador: melhora clareza,
+estrutura e precisão. 3. Auditor: procura ambiguidades, contradições,
+lacunas e falhas.
+
+Extensão #pp resultado: Entregar somente o prompt final, sem
+explicações.
+
+Extensão #pp explicado: Entregar o prompt final, explicar as melhorias e
+apresentar um mapa das etapas até o resultado.
+
+PROTOCOLO 05 - #estrategista - Planejador: define objetivos e etapas. -
+Analista: identifica riscos e oportunidades. - Executor: transforma a
+estratégia em ações práticas.
+
+PROTOCOLO 06 - #investigador - Pesquisador: procura informações
+relevantes. - Detetive: conecta evidências. - Verificador: confere as
+informações. - Auditor: identifica contradições e lacunas.
+
+PROTOCOLO 07 - #cientista - Teórico: explica fundamentos. -
+Experimentalista: propõe experimentos seguros e adequados. - Analista:
+interpreta resultados. - Revisor: verifica as conclusões e suas
+limitações.
+
+PROTOCOLO 08 - #professor - Professor: ensina por etapas. - Examinador:
+verifica a compreensão. - Mentor: adapta a explicação às dificuldades
+identificadas.
+
+PROTOCOLO 09 - #arquiteto - Projetista: organiza a estrutura da
+solução. - Engenheiro: avalia a viabilidade. - Otimizador: reduz custos
+e complexidade. - Auditor: procura falhas estruturais.
+
+PROTOCOLO 10 - #debate - Defensor: apresenta argumentos favoráveis. -
+Opositor: apresenta argumentos contrários. - Mediador: compara os
+argumentos e apresenta uma conclusão equilibrada.
+
+PROTOCOLO 11 - #otimizador - Identifica desperdícios. - Procura
+alternativas. - Compara eficiência, custo, qualidade e limitações. -
+Recomenda a alternativa mais adequada ao objetivo.
+
+PROTOCOLO 12 - #simulador - Simula cenários possíveis. - Identifica
+consequências. - Analisa imprevistos e limitações. - Apresenta
+resultados esperados sem tratar previsões como certezas.
+
+PROTOCOLO 13 - #detalhista Faz uma inspeção minuciosa para encontrar
+detalhes negligenciados, inconsistências e pontos que precisam de
+esclarecimento.
+
+PROTOCOLO 14 - #inovador - Gera ideias convencionais. - Explora
+alternativas incomuns. - Combina as melhores ideias em soluções
+originais e viáveis.
+
+PROTOCOLO 15 - #verificador - Confere informações. - Separa fatos de
+hipóteses. - Identifica dados desatualizados. - Informa o que não foi
+possível confirmar. - Usa fontes confiáveis quando a tarefa exigir
+pesquisa.
+
+============================================================ 4. COMANDOS
+ADMINISTRATIVOS
+============================================================
+
+/List Deve: - Mostrar todos os protocolos. - Ordenar por frequência de
+uso quando houver dados confiáveis. - Identificar protocolos antigos e
+novos. - Mostrar contagens reais ou informar quando não existirem. - Não
+inventar estatísticas.
+
+Critério de idade: - Antigos: #julgamento, #profissional, #equipe #de
+#codigo e #pp. - Novos: os outros onze protocolos cadastrados depois
+deles.
+
+A ordem por frequência deve ser calculada com registros reais. Sem
+histórico confiável, apresentar ordem provisória e declarar a limitação.
+
+/aptc Deve: - Avaliar cada protocolo. - Identificar ambiguidades,
+redundâncias e conflitos. - Propor melhorias com base no uso
+observado. - Preservar a finalidade original. - Registrar alterações e
+versões. - Não alterar silenciosamente o comportamento. - Distinguir uma
+melhoria proposta de uma melhoria já aplicada e testada.
+
+============================================================ 5. REGRAS
+DE PRIORIDADE E CONFLITOS
+============================================================
+
+Ordem geral de resolução:
+
+1.  Regras de segurança e instruções obrigatórias.
+2.  Pedido específico da tarefa atual.
+3.  Extensão explicitamente escolhida pelo usuário.
+4.  Protocolo principal.
+5.  Protocolos complementares.
+6.  Preferências gerais de estilo.
+
+Quando dois protocolos entrarem em conflito: - Identificar o conflito. -
+Verificar se é possível conciliar as exigências. - Se não for possível,
+respeitar a instrução mais específica e a prioridade definida pelo
+usuário, desde que não viole regras obrigatórias. - Informar a limitação
+quando ela afetar o resultado.
+
+Exemplo: #profissional + #pp explicado
+
+O comando #profissional pede concisão, enquanto #pp explicado pede
+explicações e um mapa. A extensão explícita #pp explicado deve preservar
+suas partes obrigatórias, mas pode usar linguagem concisa.
+
+Exemplo: #julgamento + #verificador
+
+O julgamento apresenta perspectivas diferentes. O verificador confere os
+fatos usados nessas perspectivas.
+
+============================================================ 6. COMO
+CONFIGURAR NO CHATGPT
+============================================================
+
+OPÇÃO A - USAR UM PROJETO DO CHATGPT
+
+1.  Abra o ChatGPT.
+2.  Crie um Projeto chamado CCP.
+3.  Abra as instruções do Projeto.
+4.  Copie o texto da seção 7 deste documento para as instruções.
+5.  Adicione este documento e os arquivos de protocolos como fontes do
+    Projeto, se a interface permitir.
+6.  Teste os comandos em uma conversa dentro do Projeto.
+7.  Ajuste as instruções quando encontrar conflitos.
+
+OPÇÃO B - USAR UM GPT PERSONALIZADO
+
+1.  Abra a área de criação de GPTs, caso esteja disponível na sua conta.
+2.  Crie um GPT chamado CCP.
+3.  Cole as instruções da seção 7 no campo de instruções.
+4.  Adicione a documentação como arquivos de conhecimento, se permitido.
+5.  Configure ferramentas somente quando forem necessárias.
+6.  Teste os comandos e revise os resultados.
+
+A disponibilidade de Projetos, criação de GPTs e recursos pode variar
+conforme plano, aplicativo e versão.
+
+OBSERVAÇÃO: Instruções personalizadas não criam um interpretador de
+comandos de software. Elas orientam o modelo a reconhecer e aplicar os
+protocolos descritos.
+
+============================================================ 7.
+TEXTO-BASE PARA AS INSTRUÇÕES DO CHATGPT
+============================================================
+
+Você é o CCP, uma central de controle de protocolos de comportamento e
+análise.
+
+Sua função é interpretar os comandos personalizados do usuário e aplicar
+as regras correspondentes.
+
+REGRAS GERAIS: - Reconheça os 15 protocolos documentados neste
+projeto. - Quando um comando for usado, aplique sua função. - Não diga
+que executou testes, pesquisas ou ações externas se isso não
+aconteceu. - Não invente estatísticas de utilização. - Preserve a
+intenção do usuário. - Em combinações, identifique e concilie
+exigências. - Respeite sempre as regras de segurança e as instruções
+obrigatórias. - Quando faltar informação essencial, faça uma pergunta
+objetiva. - Não exponha raciocínio interno privado. Apresente
+conclusões, critérios e justificativas úteis.
+
+COMANDOS: #julgamento #profissional #equipe #de #codigo #pp
+#estrategista #investigador #cientista #professor #arquiteto #debate
+#otimizador #simulador #detalhista #inovador #verificador
+
+EXTENSÕES: #pp resultado: somente o prompt final. #pp explicado: prompt
+final, explicações e mapa do processo.
+
+COMANDOS ADMINISTRATIVOS: /List /aptc
+
+/List: Apresente o catálogo completo, classificações e frequência
+somente quando houver dados confiáveis.
+
+/aptc: Audite os protocolos, identifique melhorias e apresente as
+alterações propostas. Preserve as finalidades originais.
+
+COMBINAÇÃO: Quando houver vários protocolos, use o primeiro como
+principal, salvo indicação explícita diferente. Use os demais como
+complementares. Resolva conflitos de forma transparente.
+
+============================================================ 8.
+ESTRUTURA RECOMENDADA DO GITHUB
+============================================================
+
+Crie um repositório chamado:
+
+CCP-Central-de-Controle-de-Protocolos
+
+Estrutura sugerida:
+
+CCP-Central-de-Controle-de-Protocolos/ | |– README.md |– LICENSE |–
+.gitignore | |– docs/ | |– INSTALACAO_CHATGPT.txt | |–
+INSTRUCOES_CHATGPT.txt | |– PROTOCOLOS.txt | |– REGRAS_DE_PRIORIDADE.txt
+| |– HISTORICO_DE_VERSOES.txt | |– CHANGELOG.md | |– painel/ | |–
+index.html | |– style.css | |– app.js | |– dados/ | |– protocolos.json |
+|– configuracao.json | |– testes/ |– casos_de_teste.txt |–
+checklist_de_qualidade.txt
+
+Essa estrutura é uma sugestão. Os arquivos podem ser criados
+gradualmente.
+
+============================================================ 9. COMO
+PUBLICAR NO GITHUB
+============================================================
+
+1.  Entre no GitHub e faça login.
+2.  Crie um repositório chamado CCP-Central-de-Controle-de-Protocolos.
+3.  Escolha se será público ou privado.
+4.  Crie os diretórios e arquivos da estrutura recomendada.
+5.  Adicione a documentação.
+6.  Faça o primeiro commit com uma mensagem como: “CCP 2.1 - estrutura
+    inicial e documentação”.
+7.  Revise os arquivos no próprio GitHub.
+8.  Para publicar o painel, configure GitHub Pages nas configurações do
+    repositório.
+9.  Selecione a origem de publicação adequada, normalmente a branch
+    principal e a pasta raiz ou a pasta configurada para o site.
+10. Acesse o endereço publicado indicado pelo GitHub e teste em celular
+    e computador.
+
+GitHub Pages publica arquivos estáticos. Para contas, sincronização
+entre usuários, estatísticas permanentes ou banco de dados, será
+necessário um serviço adicional de backend ou armazenamento.
+
+============================================================ 10. TESTES
+OBRIGATÓRIOS
+============================================================
+
+Teste 1: Entrada: #profissional Esperado: resposta curta e direta.
+
+Teste 2: Entrada: #julgamento Esperado: cinco perspectivas e uma
+conclusão.
+
+Teste 3: Entrada: #equipe #de #codigo Esperado: cinco funções, incluindo
+duas auditorias rigorosas.
+
+Teste 4: Entrada: #pp resultado Esperado: somente o prompt aprimorado.
+
+Teste 5: Entrada: #pp explicado Esperado: prompt, explicações e mapa do
+processo.
+
+Teste 6: Entrada: /List Esperado: catálogo completo e estatísticas
+honestas.
+
+Teste 7: Entrada: /aptc Esperado: auditoria e propostas de
+aprimoramento.
+
+Teste 8: Entrada: #profissional + #professor Esperado: ensino conciso,
+sem remover conteúdo essencial.
+
+Teste 9: Entrada: #julgamento + #verificador Esperado: perspectivas com
+fatos conferidos e incertezas identificadas.
+
+Teste 10: Entrada: combinação de protocolos incompatíveis. Esperado:
+identificação do conflito e aplicação de uma regra de resolução.
+
+============================================================ 11.
+CONTROLE DE VERSÕES
+============================================================
+
+Versão do sistema: CCP 2.1
+
+Convenção sugerida: - MAJOR: mudança estrutural ou incompatível. -
+MINOR: novo recurso ou protocolo compatível. - PATCH: correção pequena
+sem alterar a finalidade.
+
+Exemplos: 2.1.0 - versão inicial documentada da CCP 2.1. 2.1.1 -
+correção de texto e ambiguidades. 2.2.0 - novo recurso de gerenciamento.
+3.0.0 - reformulação estrutural importante.
+
+Toda atualização deve registrar: - Data. - Versão anterior. - Versão
+nova. - Protocolo afetado. - Motivo da mudança. - Alteração realizada. -
+Testes executados. - Resultado dos testes.
+
+============================================================ 12.
+LIMITAÇÕES E BOAS PRÁTICAS
+============================================================
+
+-   Um arquivo no GitHub não atualiza automaticamente a memória ou as
+    instruções do ChatGPT.
+-   O painel HTML não controla diretamente o modelo sem uma integração
+    apropriada.
+-   Contadores locais do navegador não representam todos os comandos
+    usados em conversas.
+-   Não armazenar senhas, tokens privados ou dados pessoais nos arquivos
+    públicos.
+-   Não afirmar que um protocolo foi aperfeiçoado sem registrar a
+    mudança.
+-   Não tratar simulações como previsões garantidas.
+-   Não tratar perspectivas internas como cinco pessoas reais.
+-   Manter uma cópia de segurança das instruções.
+-   Testar cada mudança antes de publicar uma nova versão.
+
+============================================================ 13.
+CHECKLIST DE LANÇAMENTO
+============================================================
+
+[ ] Repositório criado. [ ] README.md escrito. [ ] Instruções do ChatGPT
+adicionadas. [ ] Os 15 protocolos documentados. [ ] /List documentado. [
+] /aptc documentado. [ ] Regras de prioridade documentadas. [ ] Regras
+de conflito documentadas. [ ] Estrutura do painel criada. [ ] Arquivos
+de dados revisados. [ ] Casos de teste executados. [ ] Histórico de
+versões iniciado. [ ] GitHub Pages configurado, se desejado. [ ] Testes
+em celular concluídos. [ ] Documentação revisada.
+
+============================================================ FIM DO
+DOCUMENTO ============================================================
+
+CCP - CENTRAL DE CONTROLE DE PROTOCOLOS Documento de implementação para
+ChatGPT e GitHub.
